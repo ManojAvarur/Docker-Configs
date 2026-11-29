@@ -1,0 +1,13 @@
+# Copy to docker-compose.override.yaml on each machine; Compose merges it
+# automatically and appends these mounts to the base file's volumes.
+services:
+  jellyfin:
+    volumes:
+      - type: bind
+        source: /mnt/disk2/Movies
+        target: /media2
+        read_only: true
+      - type: bind
+        source: /mnt/disk3/Shows
+        target: /media3
+        read_only: true
